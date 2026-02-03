@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma de Evaluaciones Saber</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Plataforma académica</p>
+        <h1>Evaluaciones tipo Saber</h1>
+        <p class="subtitle">
+          Administra preguntas de selección múltiple con única respuesta, estudiantes
+          y docentes en un solo lugar.
+        </p>
+      </div>
+      <div class="status-card">
+        <h2>Resumen rápido</h2>
+        <dl>
+          <div>
+            <dt>Preguntas</dt>
+            <dd id="summary-questions">0</dd>
+          </div>
+          <div>
+            <dt>Estudiantes</dt>
+            <dd id="summary-students">0</dd>
+          </div>
+          <div>
+            <dt>Docentes</dt>
+            <dd id="summary-teachers">0</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="Secciones principales">
+        <button class="tab active" data-tab="questions">Preguntas</button>
+        <button class="tab" data-tab="students">Estudiantes</button>
+        <button class="tab" data-tab="teachers">Docentes</button>
+        <button class="tab" data-tab="assessment">Simulador</button>
+      </nav>
+
+      <section class="tab-panel active" id="questions">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2>Crear pregunta</h2>
+            <form id="question-form">
+              <label>
+                Enunciado
+                <textarea name="statement" required placeholder="Escribe la pregunta..."></textarea>
+              </label>
+              <div class="options-grid">
+                <label>
+                  Opción A
+                  <input name="optionA" required />
+                </label>
+                <label>
+                  Opción B
+                  <input name="optionB" required />
+                </label>
+                <label>
+                  Opción C
+                  <input name="optionC" required />
+                </label>
+                <label>
+                  Opción D
+                  <input name="optionD" required />
+                </label>
+              </div>
+              <label>
+                Respuesta correcta
+                <select name="correct" required>
+                  <option value="A">Opción A</option>
+                  <option value="B">Opción B</option>
+                  <option value="C">Opción C</option>
+                  <option value="D">Opción D</option>
+                </select>
+              </label>
+              <label>
+                Competencia / área
+                <input name="area" placeholder="Lectura crítica, matemáticas..." />
+              </label>
+              <button type="submit">Guardar pregunta</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Banco de preguntas</h2>
+            <ul id="question-list" class="card-list"></ul>
+          </div>
+          <div class="panel">
+            <h2>Importar preguntas</h2>
+            <p class="help">
+              Pega un arreglo JSON de preguntas con la estructura: {"statement","options",
+              "correct","area"}.
+            </p>
+            <textarea id="question-import" placeholder='[{"statement":"...","options":["A","B","C","D"],"correct":"B","area":"Matemáticas"}]'></textarea>
+            <button id="import-questions">Importar preguntas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="students">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2>Registrar estudiante</h2>
+            <form id="student-form">
+              <label>
+                Nombre completo
+                <input name="name" required />
+              </label>
+              <label>
+                Grado / grupo
+                <input name="group" placeholder="11-02" />
+              </label>
+              <label>
+                Correo institucional
+                <input name="email" type="email" />
+              </label>
+              <button type="submit">Guardar estudiante</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Listado de estudiantes</h2>
+            <ul id="student-list" class="card-list"></ul>
+          </div>
+          <div class="panel">
+            <h2>Importar estudiantes</h2>
+            <p class="help">Formato JSON: {"name","group","email"}.</p>
+            <textarea id="student-import" placeholder='[{"name":"María","group":"10-01","email":"maria@colegio.edu"}]'></textarea>
+            <button id="import-students">Importar estudiantes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="teachers">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2>Registrar docente</h2>
+            <form id="teacher-form">
+              <label>
+                Nombre completo
+                <input name="name" required />
+              </label>
+              <label>
+                Área
+                <input name="area" placeholder="Ciencias naturales" />
+              </label>
+              <label>
+                Correo
+                <input name="email" type="email" />
+              </label>
+              <button type="submit">Guardar docente</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Listado de docentes</h2>
+            <ul id="teacher-list" class="card-list"></ul>
+          </div>
+          <div class="panel">
+            <h2>Importar docentes</h2>
+            <p class="help">Formato JSON: {"name","area","email"}.</p>
+            <textarea id="teacher-import" placeholder='[{"name":"Carlos","area":"Lenguaje","email":"carlos@colegio.edu"}]'></textarea>
+            <button id="import-teachers">Importar docentes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="assessment">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2>Simulador de prueba</h2>
+            <p class="help">
+              Selecciona un estudiante y responde las preguntas cargadas.
+            </p>
+            <label>
+              Estudiante
+              <select id="assessment-student"></select>
+            </label>
+            <button id="start-assessment">Iniciar evaluación</button>
+            <div id="assessment-container" class="assessment"></div>
+          </div>
+          <div class="panel">
+            <h2>Historial local</h2>
+            <p class="help">
+              Resultados guardados localmente en el navegador.
+            </p>
+            <ul id="result-list" class="card-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Datos guardados en el navegador (localStorage).</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
